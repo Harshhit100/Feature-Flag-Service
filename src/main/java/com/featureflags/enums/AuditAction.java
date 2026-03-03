@@ -1,0 +1,16 @@
+package com.featureflags.enums;
+
+public enum AuditAction {
+    FLAG_CREATED,
+    FLAG_UPDATED,
+    FLAG_ARCHIVED,
+    FLAG_UNARCHIVED,
+    FLAG_DELETED,
+    FLAG_ENABLED,
+    FLAG_DISABLED,
+    ROLLOUT_UPDATED,
+    RULE_ADDED,
+    RULE_UPDATED,
+    RULE_DELETED,
+    VARIANT_UPDATED
+}
