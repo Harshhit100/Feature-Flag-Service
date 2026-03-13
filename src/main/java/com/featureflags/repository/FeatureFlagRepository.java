@@ -20,13 +20,14 @@ public interface FeatureFlagRepository extends JpaRepository<FeatureFlag, UUID> 
     boolean existsByKey(String key);
 
     @Query("""
-            SELECT f FROM FeatureFlag f
-            WHERE (:search IS NULL OR LOWER(f.name) LIKE LOWER(CONCAT('%', :search, '%'))
-                   OR LOWER(f.key) LIKE LOWER(CONCAT('%', :search, '%')))
-            AND (:project IS NULL OR f.project = :project)
-            AND (:archived IS NULL OR f.archived = :archived)
-            ORDER BY f.createdAt DESC
-            """)
+       SELECT f FROM FeatureFlag f
+       WHERE (:search IS NULL 
+              OR LOWER(f.name) LIKE LOWER(CONCAT('%', CAST(:search as string), '%'))
+              OR LOWER(f.key) LIKE LOWER(CONCAT('%', CAST(:search as string), '%')))
+       AND (:project IS NULL OR f.project = :project)
+       AND (:archived IS NULL OR f.archived = :archived)
+       ORDER BY f.createdAt DESC
+       """)
     Page<FeatureFlag> findAllWithFilters(
             @Param("search") String search,
             @Param("project") String project,
