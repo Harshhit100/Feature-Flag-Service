@@ -23,6 +23,7 @@ public class FlagCacheService {
 
     public void evictFlagEnvironmentCache(String flagKey, String environment) {
         evictFromCache(FLAG_ENV_CACHE, buildEnvCacheKey(flagKey, environment));
+        evictFromCache(FLAG_ENV_CACHE, "bulk:" + environment);
     }
 
     public void evictAllCaches() {

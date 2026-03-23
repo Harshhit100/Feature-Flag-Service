@@ -1,6 +1,7 @@
 package com.featureflags.repository;
 
 import com.featureflags.entity.FeatureFlag;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -15,6 +16,7 @@ import java.util.UUID;
 @Repository
 public interface FeatureFlagRepository extends JpaRepository<FeatureFlag, UUID> {
 
+    @Cacheable(value = "flags", key = "#key")
     Optional<FeatureFlag> findByKey(String key);
 
     boolean existsByKey(String key);
